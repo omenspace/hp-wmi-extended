@@ -47,7 +47,7 @@
 
           meta = {
             description = "Linux kernel module for HP Laptops (manual fan control and profiles)";
-            homepage = "https://github.com/yunusemreyl/hp-wmi-extended";
+            homepage = "https://github.com/omenspace/hp-wmi-extended";
             license = lib.licenses.gpl2;
             maintainers = with lib.maintainers; [ ern775 ];
             platforms = lib.platforms.linux;

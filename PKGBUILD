@@ -2,10 +2,10 @@
 
 _pkgbase=hp-wmi-patched
 pkgname=${_pkgbase}-dkms
-pkgver=$(grep -oP 'PACKAGE_VERSION="\K[^"]+' dkms.conf)
+pkgver=2.8.2
 pkgrel=0
 pkgdesc="Adds manual fan speed and performance profile control to HP laptops on Linux (patched hp-wmi)"
-url="https://github.com/yunusemreyl/hp-wmi-extended"
+url="https://github.com/omenspace/hp-wmi-extended"
 license=("GPL")
 arch=('x86_64')
 depends=('glibc' 'dkms')

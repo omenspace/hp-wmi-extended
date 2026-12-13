@@ -1,0 +1,46 @@
+name: Kernel Module Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  build:
+    name: Build hp-wmi.ko
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install kernel headers
+        run: |
+          sudo apt-get update -qq \
+            -o Acquire::http::Timeout=15 \
+            -o Acquire::https::Timeout=15 \
+            -o Acquire::Retries=2 \
+            -o Acquire::ForceIPv4=true
+          sudo apt-get install -y --no-install-recommends \
+            -o Acquire::http::Timeout=15 \
+            -o Acquire::https::Timeout=15 \
+            -o Acquire::Retries=2 \
+            -o Acquire::ForceIPv4=true \
+            build-essential bc flex bison libssl-dev libelf-dev
+          if [ ! -d "/lib/modules/$(uname -r)/build" ]; then
+            sudo apt-get install -y \
+              -o Acquire::http::Timeout=15 \
+              -o Acquire::https::Timeout=15 \
+              -o Acquire::Retries=2 \
+              -o Acquire::ForceIPv4=true \
+              "linux-headers-$(uname -r)" || sudo apt-get install -y linux-headers-generic
+          fi
+
+      - name: Build module
+        run: |
+          KDIR="/lib/modules/$(uname -r)/build"
+          if [ ! -d "$KDIR" ]; then
+            KDIR=$(ls -d /usr/src/linux-headers-* 2>/dev/null | sort -V | tail -n 1)
+          fi
+          echo "Using KDIR=$KDIR"
+          make KDIR="$KDIR" modules
+          ls -lh hp-wmi.ko

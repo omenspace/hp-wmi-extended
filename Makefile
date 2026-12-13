@@ -2,7 +2,7 @@
 obj-m += hp-wmi.o
 
 # Kernel build directory
-KDIR := /lib/modules/$(shell uname -r)/build
+KDIR ?= /lib/modules/$(shell uname -r)/build
 
 PKGNAME := $(shell grep -oP 'PACKAGE_NAME="\K[^"]+' dkms.conf)
 VERSION := $(shell grep -oP 'PACKAGE_VERSION="\K[^"]+' dkms.conf)

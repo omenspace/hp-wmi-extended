@@ -34,11 +34,12 @@ It provides real-time cooling override capabilities, enabling you to switch ther
 
 ## ✨ Core Features
 
-*   🌀 **Manual Fan Speed Control** — Bypass BIOS locks to assign precise RPM targets.
-*   🔄 **Dynamic Mode Switching** — Toggle between **Auto**, **Manual**, and **Max** cooling profiles on the fly.
-*   📊 **Platform Profiles Integration** — Fully integrated with Linux ACPI platform profiles. Changes sync instantly with `power-profiles-daemon` (GNOME/KDE system power menus).
-*   ⌨️ **Physical Key Mapping** — Native listener for the **Fn+P** performance switch hotkey and the dedicated **OMEN** dashboard key.
-*   🛠️ **DKMS Automated Rebuilds** — Automatically compiles and loads itself whenever you update your Linux kernel.
+*   🌀 **Manual Fan Speed Control** — Assign RPM targets (`fan1_target` / `fan2_target`), PWM duty cycle, and firmware **Max** / **Auto** modes (`pwm1_enable`).
+*   🔥 **GPU Dynamic Boost (`gpu_tgp` / `gpu_ppab`)** — Control WMI `0x21`/`0x22` cTGP & PPAB across supported Victus S, OMEN, and OMEN Transcend (`8C58`) boards.
+*   🖥️ **BIOS GPU MUX & Hybrid Guards** — Expose hardware-gated `gpu_mux_mode` / `gpu_mux_supported_modes` switches and protect non-NVIDIA/WMAA-sensitive boards.
+*   🔋 **Battery Charge Limiter (`battery_charge_mode`)** — Whitelisted WMI `0x2B` `auto` / `inhibit` / `hold` control (blocking unsafe force-discharge commands).
+*   🛡️ **0 W PL Collapse Protection & Platform Profiles** — Guards vulnerable boards against firmware power-limit resets and integrates with ACPI `platform_profile` (**Fn+P** & OMEN key).
+*   🛠️ **DKMS Automated Rebuilds & Kernel 7.0+ Companion Support** — Builds automatically on kernel updates and pairs cleanly with **[OMEN Space](https://github.com/omenspace/omen-space)**.
 
 ---
 
@@ -51,7 +52,7 @@ This driver supports all major Linux distributions, including **Arch Linux / Man
 The included interactive `setup.sh` automatically installs system compilation tools and kernel headers, backs up the stock `hp-wmi.ko` driver, compiles the patched module, registers it with DKMS, and loads it into the kernel:
 
 ```bash
-git clone https://github.com/yunusemreyl/hp-wmi-extended
+git clone https://github.com/omenspace/hp-wmi-extended
 cd hp-wmi-extended
 sudo ./setup.sh
 ```
@@ -61,7 +62,7 @@ sudo ./setup.sh
 If you prefer to register the source directory with DKMS manually:
 
 ```bash
-git clone https://github.com/yunusemreyl/hp-wmi-extended
+git clone https://github.com/omenspace/hp-wmi-extended
 cd hp-wmi-extended
 make
 sudo make install-dkms
@@ -72,7 +73,7 @@ sudo make install-dkms
 Generate and install the package locally using `makepkg`:
 
 ```bash
-git clone https://github.com/yunusemreyl/hp-wmi-extended
+git clone https://github.com/omenspace/hp-wmi-extended
 cd hp-wmi-extended
 make install-arch
 ```
@@ -85,7 +86,7 @@ To integrate this driver directly into your NixOS configuration, declare this re
 {
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    hp_wmi_extended.url = "github:yunusemreyl/hp-wmi-extended";
+    hp_wmi_extended.url = "github:omenspace/hp-wmi-extended";
   };
   outputs = { self, nixpkgs, hp_wmi_extended, ... }: {
     nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
@@ -169,7 +170,7 @@ echo low-power   | sudo tee /sys/firmware/acpi/platform_profile
 ## 💻 Tested Hardware
 
 This patched module is verified to compile, load, and run perfectly on:
--   OmenCtl [https://github.com/yunusemreyl/OmenCtl] users
+-   **[OMEN Space](https://github.com/omenspace/omen-space)** users across HP OMEN, Victus & Transcend laptops
 
 ---
 
