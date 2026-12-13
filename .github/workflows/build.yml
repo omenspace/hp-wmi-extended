@@ -42,5 +42,5 @@ jobs:
             KDIR=$(ls -d /usr/src/linux-headers-* 2>/dev/null | sort -V | tail -n 1)
           fi
           echo "Using KDIR=$KDIR"
-          make KDIR="$KDIR" modules
+          make KDIR="$KDIR"
           ls -lh hp-wmi.ko
